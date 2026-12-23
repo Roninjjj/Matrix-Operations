@@ -35,4 +35,10 @@ int main() {
     Complex result9 = Num3 + Num3;
     Num3.print_complex();
     result9.print_complex();
+    Complex result10 = 2.0 / Num3;
+    result10.print_complex();
+    Complex result11 = 2.0 - Num3;
+    result11.print_complex();
+    Complex result12 = pow(Num3, 2);
+    result12.print_complex();
 }
