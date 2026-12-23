@@ -19,4 +19,7 @@ class Complex {
         Complex operator*(float);
         Complex operator/(Complex);
         Complex operator/(float);
+        friend Complex operator-(float, Complex);
+        friend Complex operator/(float, Complex);
+        friend Complex pow(Complex, int);
 };

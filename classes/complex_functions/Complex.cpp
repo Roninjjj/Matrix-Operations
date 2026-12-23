@@ -73,3 +73,40 @@ Complex Complex::operator/(float x) {
     result = *this * factor;
     return result;
 }
+Complex operator+(float x, Complex a) {
+    return a + x;
+}
+Complex operator*(float x, Complex a) {
+    return a * x;
+}
+Complex operator-(float x, Complex a) {
+    Complex result;
+    result.real = x - a.real;
+    result.imag = a.imag * -1;
+    return result;
+}
+Complex operator/(float x, Complex a) {
+    Complex dividend;
+    Complex result;
+    dividend.set_real(x);
+    dividend.set_imag(0);
+    result = dividend / a;
+    return result;
+}
+Complex pow(Complex base, int exp) {
+    Complex result;
+    if (exp <0) {
+        base = 1.0 / base;
+    }
+    result.set_real(1);
+    result.set_imag(0);
+
+    while (exp > 0) {
+        if (exp % 2 == 1) {
+            result = result * base;
+        }
+        base = base * base;
+        exp = exp /2;
+    }
+    return result;
+}
