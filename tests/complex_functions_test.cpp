@@ -1,5 +1,7 @@
 #include "../classes/complex_functions/Complex.hpp"
+#include "../free_functions/parse_complex.hpp"
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
@@ -26,4 +28,11 @@ int main() {
     result7.print_complex();
     Complex result8 = number / 2.0;
     result8.print_complex();
+
+    string input;
+    getline(cin, input);
+    Complex Num3 = parse_complex(input);
+    Complex result9 = Num3 + Num3;
+    Num3.print_complex();
+    result9.print_complex();
 }
