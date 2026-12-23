@@ -15,7 +15,7 @@ class Matrix {
         Matrix operator*(Matrix);
         Matrix operator*(float);
         Matrix operator^(int);
-        Matrix pow(int);
+        Matrix power(int);
         Matrix transpose();
         float determinant();
         Matrix inverse();
