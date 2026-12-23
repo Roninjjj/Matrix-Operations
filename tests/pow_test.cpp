@@ -19,6 +19,6 @@ int main(){
         {13, 14, 15, 16}
     });
     Matrix test2(test);
-    Matrix test3 = test2.power(0);
+    Matrix test3 = test2.power(2);
     print_matrix(test3);
 }

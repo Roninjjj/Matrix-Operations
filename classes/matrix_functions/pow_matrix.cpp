@@ -16,8 +16,3 @@ Matrix Matrix::power(int p){
     }
     return result;
 }
-
-// Matrix A;
-// Matrix B;
-// A.mult(B);
-// A * B;
