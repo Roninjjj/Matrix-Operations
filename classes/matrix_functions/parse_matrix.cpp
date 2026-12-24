@@ -25,9 +25,11 @@ vector<vector<float>> parse_matrix(string input){
         if(!first_row_set) {
             first_row_size = elements.size();
             first_row_set = true;
-
         }
         if(first_row_set && (elements.size() != first_row_size)){
+            // invalid
+        }
+        if(elements.size() > 100){
             // invalid
         }
         vector<float> matrix_row = {};

@@ -8,7 +8,8 @@ class Matrix {
         int columns;
         vector<vector<float>> values;
     public:
-        Matrix(string);
+        Matrix();
+        Matrix(int, int);
         Matrix(vector<vector<float>>);
         Matrix operator+(Matrix);
         Matrix operator-(Matrix);
@@ -25,4 +26,5 @@ class Matrix {
         int get_rows();
         int get_columns();
         float at(int, int);
+        bool is_square();
 };
