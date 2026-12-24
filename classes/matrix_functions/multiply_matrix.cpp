@@ -1,9 +1,10 @@
 #include "./Matrix.hpp"
+#include "../../free_functions/errf.hpp"
 using namespace std;
 
 Matrix Matrix::operator*(Matrix other){
     if (columns != other.rows) {
-            // invalid
+            errf();
     }
     vector<vector<float>> answer(rows, vector<float>(other.columns));
     for (int i = 0; i < rows; i++) {

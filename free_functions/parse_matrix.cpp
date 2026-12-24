@@ -1,4 +1,5 @@
-#include "../../free_functions/split.hpp"
+#include "./split.hpp"
+#include "./errf.hpp"
 #include <climits>
 #include <cstdlib>
 #include <string>
@@ -8,15 +9,15 @@ using namespace std;
 vector<vector<float>> parse_matrix(string input){
     vector<vector<float>> matrix = {};
     if(input.size() < 3 || input[0] != '[' || input[input.size()-1] != ']') {
-        // invalid
+        errf();
     }
     string between = input.substr(1, input.size() - 2);
     if(between.find('[') != string::npos || between.find(']') != string::npos){
-        // invalid
+        errf();
     }
     vector<string> rows = split(between, ';');
     if(rows.size() > 100){
-        // invalid
+        errf();
     }
     int first_row_size = INT_MAX;
     bool first_row_set = false;
@@ -27,10 +28,10 @@ vector<vector<float>> parse_matrix(string input){
             first_row_set = true;
         }
         if(first_row_set && (elements.size() != first_row_size)){
-            // invalid
+            errf();
         }
         if(elements.size() > 100){
-            // invalid
+            errf();
         }
         vector<float> matrix_row = {};
         for(string element : elements){
@@ -40,7 +41,7 @@ vector<vector<float>> parse_matrix(string input){
                 element.empty() ||
                 *endptr != '\0'
             ) {
-                // invalid
+                errf();
             }
             matrix_row.push_back(value);
         }
