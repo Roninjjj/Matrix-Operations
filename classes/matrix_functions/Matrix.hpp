@@ -22,7 +22,7 @@ class Matrix {
         Matrix inverse();
         Matrix operator/(Matrix);
         Matrix operator/(float);
-        string to_string();
+        string tostring();
         int get_rows();
         int get_columns();
         float at(int, int);

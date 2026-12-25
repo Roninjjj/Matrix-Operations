@@ -1,9 +1,9 @@
 #include <iostream>
 using namespace std;
 
-void errf(){
+[[noreturn]] void errf(){
     cout << "ERROR";
-    exit(0);
+    exit(1);
 }
 
 void errf(int id){
