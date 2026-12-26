@@ -1,5 +1,7 @@
 #include "Complex.hpp"
 #include <iostream>
+#include <string>
+#include <sstream>
 #define ll long long
 using namespace std;
 
@@ -22,8 +24,21 @@ float Complex::get_real() {
 float Complex::get_imag() {
     return imag;
 }
-void Complex::print_complex() {
-    cout << real << " + " << imag << "i" << endl;
+string Complex::print_complex() {
+    stringstream ss;
+    if (imag == 0) {
+        ss << real;
+    }
+    else if (real == 0) {
+        ss << imag << "i";
+    }
+    else if (imag < 0) {
+        ss << real << "-" << imag * -1 << "i";
+    }
+    else if (imag > 0) {
+        ss << real << "+" << imag << "i";
+    }
+    return ss.str();
 }
 Complex Complex::operator+(Complex y) {
     Complex result;

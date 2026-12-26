@@ -33,7 +33,7 @@ int main() {
     getline(cin, input);
     Complex Num3 = parse_complex(input);
     Complex result9 = Num3 + Num3;
-    Num3.print_complex();
+    cout << Num3.print_complex();
     result9.print_complex();
     Complex result10 = 2.0 / Num3;
     result10.print_complex();
