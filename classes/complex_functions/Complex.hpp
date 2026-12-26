@@ -1,4 +1,6 @@
 #pragma once
+#include <string>
+using namespace std;
 class Complex {
     private:
         float real;
@@ -10,7 +12,7 @@ class Complex {
         void set_imag(float);
         float get_real(void);
         float get_imag(void);
-        void print_complex(void);
+        string print_complex(void);
         Complex operator+(Complex);
         Complex operator+(float);
         Complex operator-(Complex);
