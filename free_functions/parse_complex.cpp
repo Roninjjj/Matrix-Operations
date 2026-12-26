@@ -5,17 +5,42 @@ using namespace std;
 
 Complex parse_complex(string input) {
     Complex result; char i; float x=0 ,y=0, first_value=0;
+    bool flag = false;
     
     stringstream ss(input);
 
-    if (ss >> first_value) {
+    if (ss.peek() == '-') {
+        ss.get();
+        if (ss.peek() == 'i') {
+            y = -1;
+            ss >> i >> x;
+            flag = true;
+        }
+        else {
+            ss.unget();
+        }
+    }
+    else if (ss.peek() == 'i') {
+        y = 1;
+        ss >> i >> x;
+    }
+    if (!flag && (ss >> first_value)) {
         if (ss.peek() == 'i') {
             y = first_value;
             ss >> i >> x; 
         }
         else if (ss.peek() != 'i') {
             x = first_value;
-            ss >> y >> i;
+            char sign;
+            if (ss >> sign) {
+                if (ss.peek() == 'i') {
+                    y = (sign == '-') ? -1 : 1;
+                }
+                else {
+                    ss >> y;
+                    if (sign == '-') y= -y;
+                }
+            }
         }
     }
 

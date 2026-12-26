@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <cmath>
 #define ll long long
 using namespace std;
 
@@ -30,13 +31,31 @@ string Complex::print_complex() {
         ss << real;
     }
     else if (real == 0) {
-        ss << imag << "i";
+        if (imag == 1){
+            ss << 'i';
+        }
+        else if (imag == -1) {
+            ss << '-' << 'i';
+        }
+        else {
+            ss << imag << 'i';
+        }
     }
     else if (imag < 0) {
-        ss << real << "-" << imag * -1 << "i";
+        if (imag == -1) {
+            ss << real << '-' << 'i';
+        }
+        else {
+            ss << real << "-" << imag * -1 << "i";
+        }
     }
     else if (imag > 0) {
-        ss << real << "+" << imag << "i";
+        if (imag == 1) {
+            ss << real << '+' << 'i';
+        }
+        else {
+            ss << real << '+' << imag << 'i';
+        }
     }
     return ss.str();
 }
@@ -107,6 +126,42 @@ Complex operator/(float x, Complex a) {
     dividend.set_imag(0);
     result = dividend / a;
     return result;
+}
+Complex& Complex::operator+=(Complex a) {
+    *this = *this + a;
+    return *this;
+}
+Complex& Complex::operator+=(float x) {
+    *this = *this + x;
+    return *this; 
+}
+Complex& Complex::operator*=(Complex a) {
+    *this = *this * a;
+    return *this;
+}
+Complex& Complex::operator*=(float x) {
+    *this = *this * x;
+    return *this;
+}
+Complex& Complex::operator-=(Complex a) {
+    *this = *this - a;
+    return *this;
+}
+Complex& Complex::operator-=(float x) {
+    *this = *this - x;
+    return *this;
+}
+Complex& Complex::operator/=(Complex a) {
+    *this = *this / a;
+    return *this;
+}
+Complex& Complex::operator/=(float x) {
+    *this = *this / x;
+    return *this;
+}
+float Complex::mod() {
+    float modulus = sqrt(real*real + imag*imag);
+    return modulus;
 }
 Complex pow(Complex base, int exp) {
     Complex result;
