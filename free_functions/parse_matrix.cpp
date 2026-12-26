@@ -1,13 +1,14 @@
 #include "./split.hpp"
 #include "./errf.hpp"
 #include <climits>
-#include <cstdlib>
+#include "./parse_complex.hpp"
+#include "../classes/complex_functions/Complex.hpp"
 #include <string>
 #include <vector>
 using namespace std;
 
-vector<vector<float>> parse_matrix(string input){
-    vector<vector<float>> matrix = {};
+vector<vector<Complex>> parse_matrix(string input){
+    vector<vector<Complex>> matrix = {};
     if(input.size() < 3 || input[0] != '[' || input[input.size()-1] != ']') {
         errf();
     }
@@ -33,13 +34,11 @@ vector<vector<float>> parse_matrix(string input){
         if(elements.size() > 100){
             errf();
         }
-        vector<float> matrix_row = {};
+        vector<Complex> matrix_row = {};
         for(string element : elements){
-            char *endptr;
-            float value = strtod(element.c_str(), &endptr);
+            Complex value = parse_complex(element);
             if(
-                element.empty() ||
-                *endptr != '\0'
+                element.empty()
             ) {
                 errf();
             }

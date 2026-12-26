@@ -90,7 +90,7 @@ void take_user_input() {
     }
     case 'D':
     case 'd': {
-        cout << a.determinant() << endl;
+        cout << a.determinant().print_complex() << endl;
         break;
     }
     default:

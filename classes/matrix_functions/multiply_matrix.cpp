@@ -6,10 +6,10 @@ Matrix Matrix::operator*(Matrix other){
     if (columns != other.rows) {
             errf();
     }
-    vector<vector<float>> answer(rows, vector<float>(other.columns));
+    vector<vector<Complex>> answer(rows, vector<Complex>(other.columns));
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < other.columns; j++) {
-            float total = 0;
+            Complex total = Complex(0, 0);
             for (int k = 0; k < columns; k++)
                 total += values[i][k] * other.values[k][j];
             answer[i][j] = total;
@@ -18,8 +18,8 @@ Matrix Matrix::operator*(Matrix other){
     return Matrix(answer);
 }
 
-Matrix Matrix::operator*(float scale) {
-    vector<vector<float>> answer(rows, vector<float>(columns));
+Matrix Matrix::operator*(Complex scale) {
+    vector<vector<Complex>> answer(rows, vector<Complex>(columns));
     for (int i = 0; i < rows; i++)
         for (int j = 0; j < columns; j++)
             answer[i][j] = values[i][j] * scale;
