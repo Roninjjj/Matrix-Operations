@@ -84,10 +84,6 @@ void take_user_input() {
     }
     case 'I':
     case 'i': {
-        if (a.get_rows() != a.get_columns()) {
-            cout << "Error: Inverse needs a square matrix." << endl;
-            return;
-        }
         result = a.inverse();
         cout << result.tostring() << endl;
         break;
