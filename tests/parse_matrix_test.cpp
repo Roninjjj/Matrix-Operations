@@ -1,4 +1,4 @@
-#include "../classes/matrix_functions/parse_matrix.hpp"
+#include "../free_functions/parse_matrix.hpp"
 #include <string>
 #include <iostream>
 #include <vector>
