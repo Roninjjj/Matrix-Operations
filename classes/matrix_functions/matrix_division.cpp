@@ -1,4 +1,3 @@
-#include <iostream>
 #include "./Matrix.hpp"
 #include "../../free_functions/errf.hpp"
 using namespace std;

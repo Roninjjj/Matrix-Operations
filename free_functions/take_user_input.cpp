@@ -48,7 +48,7 @@ void take_user_input() {
         else if(op == '*'){
             result = a * b;
         } else {
-            // result = a / b;
+            result = a / b;
         }
         cout << result.tostring() << endl;
         break;
@@ -82,7 +82,7 @@ void take_user_input() {
         cout << result.tostring() << endl;
         break;
     }
-    /*case 'I':
+    case 'I':
     case 'i': {
         if (a.get_rows() != a.get_columns()) {
             cout << "Error: Inverse needs a square matrix." << endl;
@@ -91,7 +91,7 @@ void take_user_input() {
         result = a.inverse();
         cout << result.tostring() << endl;
         break;
-    }*/
+    }
     case 'D':
     case 'd': {
         cout << a.determinant() << endl;
