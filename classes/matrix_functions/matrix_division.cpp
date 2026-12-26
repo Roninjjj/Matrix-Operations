@@ -19,6 +19,9 @@ Matrix Matrix::operator/(Matrix k) {
     return result;
 }
 Matrix Matrix::operator/(float x) {
+    if (x == 0) {
+        errf();
+    }
     float dividend = 1/x;
     Matrix result = *this * dividend;
     return result;

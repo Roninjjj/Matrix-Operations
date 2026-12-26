@@ -3,13 +3,13 @@
 #include <cmath>
 #include <vector>
 #include "./Matrix.hpp"
+#include "../../free_functions/errf.hpp"
 using namespace std;
 Matrix Matrix::inverse()
 {
     if (!is_square())
     {
-        cout << "ERROR";
-        exit(0);
+        errf();
     }
     int n = rows;
     vector<vector<double>> work(n, vector<double>(2 * n, 0));
@@ -32,8 +32,7 @@ Matrix Matrix::inverse()
                 best = i;
         if (fabs(work[best][col]) <= biggest * n * 1e-6)
         {
-            cout << "ERROR";
-            exit(0);
+            errf();
         }
         swap(work[col], work[best]);
         double pivot = work[col][col];
