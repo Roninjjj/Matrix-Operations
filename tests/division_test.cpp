@@ -4,13 +4,19 @@
 using namespace std; 
 
 int main() {
-    vector<vector<float>> x({ { 1, 2 },{ 3, 4 } });
-    vector<vector<float>> y({ { 5, 6 },{ 7, 8 } });
+    vector<vector<Complex>> x({
+        { Complex(1, 0), Complex(2, 0) },
+        { Complex(3, 0), Complex(4, 0) }
+    });
+    vector<vector<Complex>> y({
+        { Complex(5, 0), Complex(6, 0) },
+        { Complex(7, 0), Complex(8, 0) }
+    });
     Matrix A(x);
     Matrix B(y);
     Matrix C = A / B;
     cout << C.tostring();
-    Matrix D = A / 5;
+    Matrix D = A / Complex(5, 0);
     cout << D.tostring();
     return 0;
 }

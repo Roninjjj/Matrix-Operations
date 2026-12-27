@@ -25,7 +25,7 @@ Complex parse_complex(string input) {
         input.find(".i") != string::npos) {
             errf();
         }
-    if (input.back() == '+' || input.back() == '-' || input.front() == '+') errf();
+    if (input.back() == '+' || input.back() == '-') errf();
     if (input != "i" && input != "-i" && input.find_first_of("0123456789") == string::npos) errf();
     if (i_count == 1) {
         if (input.find('i') != input.length() -1) {
@@ -71,7 +71,7 @@ Complex parse_complex(string input) {
         }
     }
 
-    if (ss.peek() != EOF) errf();
+    // if (ss.peek() != EOF) errf();
     result.set_real(x);
     result.set_imag(y);
     return result;

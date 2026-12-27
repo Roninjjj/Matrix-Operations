@@ -1,9 +1,10 @@
 #include "./Matrix.hpp"
 #include <string>
+#include "..//complex_functions//Complex.hpp"
 using namespace std;
 
-string clearvalue(float value) {
-    string text = to_string(value);
+string clearvalue(Complex value) {
+    string text = value.print_complex();
     if (text.find('.') != string::npos) {
         text.erase(text.find_last_not_of('0') + 1);
         if (text.back() == '.' && !text.empty()) {

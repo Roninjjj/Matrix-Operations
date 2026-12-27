@@ -6,17 +6,17 @@ using namespace std;
 void print_matrix(Matrix mat) {
     for (int i = 0; i < mat.get_rows(); i++) {
         for (int j = 0; j < mat.get_columns(); j++)
-            cout << mat.at(i, j) << " ";
+            cout << mat.at(i, j).print_complex() << " ";
         cout << endl;
     }
 }
 
 int main(){
-    vector<vector<float>> test({
-        {1, 2, 3, 4},
-        {5, 6, 7, 8},
-        {9, 10, 11, 12},
-        {13, 14, 15, 16}
+    vector<vector<Complex>> test({
+        {Complex(1, 0), Complex(2, 0), Complex(3, 0), Complex(4, 0)},
+        {Complex(5, 0), Complex(6, 0), Complex(7, 0), Complex(8, 0)},
+        {Complex(9, 0), Complex(10, 0), Complex(11, 0), Complex(12, 0)},
+        {Complex(13, 0), Complex(14, 0), Complex(15, 0), Complex(16, 0)}
     });
     Matrix test2(test);
     Matrix test3 = test2.power(2);

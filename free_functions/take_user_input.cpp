@@ -12,9 +12,6 @@ void take_user_input() {
         errf();
     }
     Matrix a(parse_matrix(strA));
-    if (a.get_rows() == 0) {
-        errf();
-    }
     string opStr;
     getline(cin, opStr);
     if (opStr.length() != 1) {
@@ -75,7 +72,6 @@ void take_user_input() {
         cout << result.tostring() << endl;
         break;
     }
-   
     case 'T':
     case 't': {
         result = a.transpose();
@@ -90,7 +86,7 @@ void take_user_input() {
     }
     case 'D':
     case 'd': {
-        cout << a.determinant() << endl;
+        cout << a.determinant().print_complex() << endl;
         break;
     }
     default:

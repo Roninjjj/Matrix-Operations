@@ -1,18 +1,22 @@
 #include "./split.hpp"
 #include "./errf.hpp"
 #include <climits>
-#include <cstdlib>
+#include "./parse_complex.hpp"
+#include "../classes/complex_functions/Complex.hpp"
 #include <string>
 #include <vector>
 using namespace std;
 
-vector<vector<float>> parse_matrix(string input){
-    vector<vector<float>> matrix = {};
+vector<vector<Complex>> parse_matrix(string input){
+    vector<vector<Complex>> matrix = {};
     if(input.size() < 3 || input[0] != '[' || input[input.size()-1] != ']') {
         errf();
     }
     string between = input.substr(1, input.size() - 2);
     if(between.find('[') != string::npos || between.find(']') != string::npos){
+        errf();
+    }
+    if(!between.empty() && between[between.size() -1] == ';'){
         errf();
     }
     vector<string> rows = split(between, ';');
@@ -30,16 +34,17 @@ vector<vector<float>> parse_matrix(string input){
         if(first_row_set && (elements.size() != first_row_size)){
             errf();
         }
+        if(!row.empty() && row[row.size() -1] == ' '){
+            errf();
+        }
         if(elements.size() > 100){
             errf();
         }
-        vector<float> matrix_row = {};
+        vector<Complex> matrix_row = {};
         for(string element : elements){
-            char *endptr;
-            float value = strtod(element.c_str(), &endptr);
+            Complex value = parse_complex(element);
             if(
-                element.empty() ||
-                *endptr != '\0'
+                element.empty()
             ) {
                 errf();
             }
