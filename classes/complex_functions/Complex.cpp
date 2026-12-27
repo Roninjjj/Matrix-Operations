@@ -3,6 +3,7 @@
 #include <string>
 #include <sstream>
 #include <cmath>
+#include "../../free_functions/errf.hpp"
 #define ll long long
 using namespace std;
 
@@ -97,12 +98,14 @@ Complex Complex::operator*(float x){
 }
 Complex Complex::operator/(Complex y) {
     Complex result;
+    if (y.real == 0 && y.imag == 0) errf();
     result.real = ((real*y.real)+(imag*y.imag)) / ((y.real*y.real) + (y.imag*y.imag));
     result.imag = ((imag*y.real) - (real*y.imag)) / ((y.real*y.real) + (y.imag*y.imag));
     return result;
 }
 Complex Complex::operator/(float x) {
     Complex result;
+    if (x == 0) errf();
     float factor = 1/x;
     result = *this * factor;
     return result;
