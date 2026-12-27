@@ -2,10 +2,14 @@
 #include <chrono>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
+#ifndef _WIN32
+#include <sys/wait.h>
+#endif
 
 namespace fs = std::filesystem;
 
@@ -59,6 +63,23 @@ std::string quote_argument(const fs::path& path) {
 #endif
 }
 
+int normalized_status(int status) {
+#ifdef _WIN32
+    return status;
+#else
+    if (status == -1) {
+        return 2;
+    }
+    if (WIFEXITED(status)) {
+        return WEXITSTATUS(status);
+    }
+    if (WIFSIGNALED(status)) {
+        return 128 + WTERMSIG(status);
+    }
+    return status;
+#endif
+}
+
 std::vector<fs::path> cpp_sources_in(const fs::path& directory) {
     std::vector<fs::path> sources;
     for (const auto& entry : fs::directory_iterator(directory)) {
@@ -79,13 +100,33 @@ fs::path make_temp_directory() {
 }
 
 int compile_test(const fs::path& root, const fs::path& test, const fs::path& output_dir) {
-    std::vector<fs::path> sources = {test};
+    std::vector<fs::path> sources;
     for (const char* subdirectory : {
              "classes/matrix_functions",
              "classes/complex_functions",
              "free_functions"}) {
         auto group = cpp_sources_in(root / subdirectory);
         sources.insert(sources.end(), group.begin(), group.end());
+    }
+    const fs::path test_object = output_dir / "selected_test.obj";
+    const fs::path wrapper = output_dir / "error_wrapper.cpp";
+    {
+        std::ofstream wrapper_source(wrapper);
+        if (!wrapper_source) {
+            std::cerr << "Could not create the temporary error wrapper.\n";
+            return 2;
+        }
+        wrapper_source
+            << "#include <iostream>\n"
+            << "#include <stdexcept>\n"
+            << "int selected_test_main();\n"
+            << "int main() {\n"
+            << "    try { return selected_test_main(); }\n"
+            << "    catch (const std::runtime_error&) {\n"
+            << "        std::cout << \"ERROR\\n\";\n"
+            << "        return 1;\n"
+            << "    }\n"
+            << "}\n";
     }
 
 #ifdef _WIN32
@@ -106,35 +147,52 @@ int compile_test(const fs::path& root, const fs::path& test, const fs::path& out
           << "if not defined VSCMD_VER (echo Visual Studio C++ tools were not found. "
              "Install the Desktop development with C++ workload.& exit /b 2)\r\n"
           << "cd /d " << quote_argument(output_dir) << "\r\n"
+          << "cl /nologo /EHsc /std:c++17 /Dmain=selected_test_main /c /Fo:"
+          << quote_argument(test_object) << ' ' << quote_argument(test) << "\r\n"
+          << "if errorlevel 1 exit /b %errorlevel%\r\n"
           << "cl /nologo /EHsc /std:c++17 /Fe:"
           << quote_argument(executable);
     for (const auto& source : sources) {
         batch << ' ' << quote_argument(source);
     }
+    batch << ' ' << quote_argument(wrapper) << ' ' << quote_argument(test_object);
     batch << "\r\nexit /b %errorlevel%\r\n";
     batch.close();
 
     const std::string command = "cmd /d /c " + quote_argument(batch_file);
 #else
     const fs::path executable = output_dir / "selected_test";
-    std::ostringstream command_stream;
-    command_stream << "g++ -std=c++17";
+    std::ostringstream compile_stream;
+    compile_stream << "g++ -std=c++17 -Dmain=selected_test_main -c "
+                   << quote_argument(test) << " -o " << quote_argument(test_object);
+    const std::string compile_command = compile_stream.str();
+    std::ostringstream link_stream;
+    link_stream << "g++ -std=c++17 " << quote_argument(test_object);
     for (const auto& source : sources) {
-        command_stream << ' ' << quote_argument(source);
+        link_stream << ' ' << quote_argument(source);
     }
-    command_stream << " -o " << quote_argument(executable);
-    const std::string command = command_stream.str();
+    link_stream << ' ' << quote_argument(wrapper) << " -o " << quote_argument(executable);
 #endif
 
     std::cout << "\nCompiling " << fs::relative(test, root).string() << "...\n";
-    const int compile_status = std::system(command.c_str());
+    std::cout.flush();
+#ifndef _WIN32
+    const int object_status = normalized_status(std::system(compile_command.c_str()));
+    if (object_status != 0) {
+        std::cerr << "Compilation failed (status " << object_status << ").\n";
+        return object_status;
+    }
+    const std::string command = link_stream.str();
+#endif
+    const int compile_status = normalized_status(std::system(command.c_str()));
     if (compile_status != 0) {
         std::cerr << "Compilation failed (status " << compile_status << ").\n";
         return compile_status;
     }
 
     std::cout << "Compilation succeeded. Starting test:\n\n";
-    const int run_status = std::system(quote_argument(executable).c_str());
+    std::cout.flush();
+    const int run_status = normalized_status(std::system(quote_argument(executable).c_str()));
     if (run_status != 0) {
         std::cerr << "\nTest process returned status " << run_status << ".\n";
     }

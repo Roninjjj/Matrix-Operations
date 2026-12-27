@@ -12,9 +12,6 @@ void take_user_input() {
         errf();
     }
     Matrix a(parse_matrix(strA));
-    if (a.get_rows() == 0) {
-        errf();
-    }
     string opStr;
     getline(cin, opStr);
     if (opStr.length() != 1) {
