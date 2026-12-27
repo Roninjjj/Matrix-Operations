@@ -21,4 +21,5 @@ int main(){
     Matrix test2(test);
     Matrix test3 = test2.power(2);
     print_matrix(test3);
+    return 0;
 }

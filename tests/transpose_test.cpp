@@ -19,4 +19,5 @@ int main(){
     });
     Matrix z(matrix_form);
     print_matrix(z.transpose());
+    return 0;
 }

@@ -30,4 +30,5 @@ int main() {
     });
     Matrix Z(z);
     print_matrix(Z * Complex(4, 0));
+    return 0;
 }

@@ -1,6 +1,7 @@
 #include <iostream>
 #include <sstream>
 #include <algorithm>
+#include <string>
 #include "../free_functions/errf.hpp"
 #include "../classes/complex_functions/Complex.hpp"
 using namespace std;
@@ -60,18 +61,21 @@ Complex parse_complex(string input) {
             x = first_value;
             char sign;
             if (ss >> sign) {
+                if(sign != '+' && sign != '-') errf();
                 if (ss.peek() == 'i') {
                     y = (sign == '-') ? -1 : 1;
+                    ss >> i;
                 }
                 else {
                     ss >> y;
                     if (sign == '-') y = -y;
+                    ss >> i;
                 }
             }
         }
     }
 
-    // if (ss.peek() != EOF) errf();
+    if (ss.peek() != EOF) errf();
     result.set_real(x);
     result.set_imag(y);
     return result;
