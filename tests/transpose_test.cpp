@@ -15,7 +15,7 @@ int main(){
     vector<vector<Complex>> matrix_form({
         {Complex(3.4, 0), Complex(2.9, 0)},
         {Complex(1.8, 0), Complex(2.32, 0)},
-        {Complex(1.1, 0), Complex(0, 0)}
+        {Complex(1.1, 0), Complex()}
     });
     Matrix z(matrix_form);
     print_matrix(z.transpose());

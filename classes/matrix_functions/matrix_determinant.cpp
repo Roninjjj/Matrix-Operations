@@ -13,7 +13,7 @@ Complex Matrix::determinant() {
         return values[0][0] * values[1][1] - values[0][1] * values[1][0];
     }
     else {
-        Complex det = Complex(0, 0);
+        Complex det = Complex();
         for (int i = 0; i < columns; i++) {
                 vector<vector<Complex>> submatrix (rows - 1, vector<Complex>(columns - 1));
             for (int j = 1; j < rows; j++) {

@@ -9,7 +9,7 @@ Matrix Matrix::inverse()
         errf();
     }
     int n = rows;
-    vector<vector<Complex>> work(n, vector<Complex>(2 * n, Complex(0, 0)));
+    vector<vector<Complex>> work(n, vector<Complex>(2 * n, Complex()));
     double biggest = 0;
     for (int i = 0; i < n; i++)
     {
@@ -51,7 +51,7 @@ Matrix Matrix::inverse()
         {
             answer[i][j] = work[i][n + j];
             if (answer[i][j].get_imag() == 0 && answer[i][j].get_real() == 0)
-                answer[i][j] = Complex(0, 0);
+                answer[i][j] = Complex();
         }
     return Matrix(answer);
 }

@@ -13,7 +13,7 @@ void print_matrix(Matrix mat) {
 int main() {
     vector<vector<Complex>> x({
         { Complex(7, 0), Complex(2, 0), Complex(1, 0) },
-        { Complex(0, 0), Complex(3, 0), Complex(-1, 0) },
+        { Complex(), Complex(3, 0), Complex(-1, 0) },
         { Complex(-3, 0), Complex(4, 0), Complex(-2, 0) }
     });
     Matrix A(x);

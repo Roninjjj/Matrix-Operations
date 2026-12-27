@@ -4,7 +4,7 @@ using namespace std;
 
 Matrix Matrix::operator-(Matrix k) {
     vector<vector<Complex>> RESULT;
-    RESULT.resize(rows, vector<Complex>(columns, Complex(0, 0)));
+    RESULT.resize(rows, vector<Complex>(columns, Complex()));
 
     if (rows != k.rows || columns != k.columns) {
         errf();

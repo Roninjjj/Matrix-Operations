@@ -75,7 +75,6 @@ void take_user_input() {
         cout << result.tostring() << endl;
         break;
     }
-   
     case 'T':
     case 't': {
         result = a.transpose();
