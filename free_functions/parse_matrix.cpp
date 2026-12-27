@@ -16,6 +16,9 @@ vector<vector<Complex>> parse_matrix(string input){
     if(between.find('[') != string::npos || between.find(']') != string::npos){
         errf();
     }
+    if(between[between.size() -1] == ';'){
+        errf();
+    }
     vector<string> rows = split(between, ';');
     if(rows.size() > 100){
         errf();
@@ -31,7 +34,7 @@ vector<vector<Complex>> parse_matrix(string input){
         if(first_row_set && (elements.size() != first_row_size)){
             errf();
         }
-        if(elements.size() > 100){
+        if(elements.size() > 100 || elements.size() < 1){
             errf();
         }
         vector<Complex> matrix_row = {};

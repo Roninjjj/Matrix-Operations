@@ -1,5 +1,6 @@
 #include <vector>
 #include "./Matrix.hpp"
+#include "../../free_functions/errf.hpp"
 
 Matrix::Matrix(){
     rows = 0;
@@ -9,7 +10,7 @@ Matrix::Matrix(){
 
 Matrix::Matrix(int identity_key, int side){
     if(identity_key != 1) {
-        // invalid;
+        errf(); 
     }
     rows = side;
     columns = side;
