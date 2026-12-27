@@ -7,7 +7,7 @@ real and complex numbers, and prints the result or `ERROR` for invalid input.
 **Course:** CSE231s – Computer Programming  
 **Program:** Sophomore Electrical Specialized Programs – Fall 2026  
 **Institution:** Ain Shams University  
-**Project Supervisor:** Dr. Bassem A. Abdullah 
+**Project Supervisor:** Dr. Bassem A. Abdullah  
 **Project Specification:** [CSE231s Computer Programming - Project.pdf](https://drive.google.com/file/d/1ZSr8qsfzHkh_V5G2w96xhFIvMmw8dzNR/view?usp=drive_link)
 ## Purpose
 
@@ -180,8 +180,8 @@ MatrixOperations/
 
 ## Project Demonstration
 
-- YouTube video: _[Add project video link]_
-- Design diagram: _[Add design document or image link]_
+- YouTube video: 
+- Design diagram: 
 
 ## Acknowledgments
 
