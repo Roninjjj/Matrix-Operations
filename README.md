@@ -171,10 +171,10 @@ MatrixOperations/
 
 | Team member | Student ID | Github username
 |---|---|---|
-| Abdelrhman Ahmed Mahmoud | 2500355 | (Roninjjj)[https://github.com/Roninjjj]
-| Retaj Mohamed Ahmed | 2500441 | (retajmohamed86)[https://github.com/retajmohamed86]
-| Ahmed Mahmoud Saeed | 2500103 | (Mido226)[https://github.com/retajmohamed86]
-| Hager Mmdouh Sayed | 2501173 | (hcger8990-a11y)[https://github.com/hcger8990-a11y]
+| Abdelrhman Ahmed Mahmoud | 2500355 | [Roninjjj](https://github.com/Roninjjj)
+| Retaj Mohamed Ahmed | 2500441 | [retajmohamed86](https://github.com/retajmohamed86)
+| Ahmed Mahmoud Saeed | 2500103 | [Mido226](https://github.com/Mido226)
+| Hager Mmdouh Sayed | 2501173 | [hcger8990-a11y](https://github.com/hcger8990-a11y)
 | Mahmoud Yasser El-Sadek | 2500761 | N/A 
 | Habiba Khaled Abdelrahim | 2500252 | N/A
 
