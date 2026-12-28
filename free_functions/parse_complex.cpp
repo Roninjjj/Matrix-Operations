@@ -69,7 +69,13 @@ Complex parse_complex(string input) {
                 else {
                     ss >> y;
                     if (sign == '-') y = -y;
-                    ss >> i;
+                    if (ss.peek() == 'i') {
+                        ss >> i;
+                    }
+                    else {
+                        x += y;
+                        y = 0;
+                    }
                 }
             }
         }
