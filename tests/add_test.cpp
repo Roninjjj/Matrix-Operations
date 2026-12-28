@@ -16,6 +16,12 @@ int main() {
     Matrix A(x);
     Matrix B(y);
     Matrix C = A + B;
-    print_matrix(C);
+	cout << C.tostring() << endl;
+    vector<vector<Complex>> n({ { Complex(1, 0), Complex(2, 0) },{ Complex(3, 0), Complex(4, 0) } });
+    vector<vector<Complex>> q({ { Complex(5, 0), Complex(6, 0) },{ Complex(7, 0), Complex(8, 0) }, { Complex(8, 0), Complex(3, 9) }});
+    Matrix D(n);
+    Matrix E(q);
+    Matrix F = D + E;
+	cout << F.tostring() << endl;
     return 0;
 }

@@ -15,8 +15,9 @@ int main() {
     Matrix A(x);
     Matrix B(y);
     Matrix C = A / B;
-    cout << C.tostring();
+    cout << C.tostring() << '\n';
     Matrix D = A / Complex(5, 0);
-    cout << D.tostring();
+    cout << D.tostring() << '\n';
+    cout << (D / Complex()).tostring();
     return 0;
 }

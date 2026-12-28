@@ -1,4 +1,5 @@
 #include "../classes/matrix_functions/Matrix.hpp"
+#include <stdexcept>
 #include <vector>
 #include <iostream>
 using namespace std;
@@ -21,5 +22,11 @@ int main(){
     Matrix test2(test);
     Matrix test3 = test2.power(2);
     print_matrix(test3);
+    // zero power
+    Matrix test4 = test2.power(0);
+    print_matrix(test4);
+    // negative power
+    Matrix test5 = test2.power(-1); 
+    print_matrix(test5);
     return 0;
 }

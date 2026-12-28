@@ -12,12 +12,20 @@ void print_matrix(Matrix mat) {
 }
 int main() {
     vector<vector<Complex>> x({
-        { Complex(7, 0), Complex(2, 0), Complex(1, 0) },
-        { Complex(), Complex(3, 0), Complex(-1, 0) },
-        { Complex(-3, 0), Complex(4, 0), Complex(-2, 0) }
-    });
+        { Complex(1, 2), Complex(2, 1), Complex(3, 1) },
+        { Complex(2, 1), Complex(1, 3), Complex(4, 2) },
+        { Complex(3, 2), Complex(1,1),  Complex(3, 1)}
+    }); // Expected 7+i
     Matrix A(x);
     Complex det = A.determinant();
+    cout << det.print_complex() << '\n';
+    vector<vector<Complex>> u({
+        { Complex(1, 2), Complex(2, 1), Complex(3, 1) },
+        { Complex(2, 1), Complex(1, 3), Complex(4, 2) },
+       
+    }); // Expected error
+    Matrix C(u);
+    Complex det2 = C.determinant();
     cout << det.print_complex();
     return 0;
 }

@@ -16,7 +16,6 @@ class Matrix {
         Matrix operator-(Matrix);
         Matrix operator*(Matrix);
         Matrix operator*(Complex);
-        Matrix operator^(int);
         Matrix power(int);
         Matrix transpose();
         Complex determinant();

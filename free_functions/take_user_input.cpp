@@ -32,9 +32,6 @@ void take_user_input() {
             errf();
         }
         Matrix b(parse_matrix(strB));
-        if (b.get_rows() == 0) {
-            errf();
-        }
 
         if (op == '+') {
             result = a + b;
