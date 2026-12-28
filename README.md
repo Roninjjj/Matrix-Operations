@@ -180,8 +180,7 @@ MatrixOperations/
 
 ## Project Demonstration
 
-- YouTube video: 
-- Design diagram: 
+- YouTube video: https://youtu.be/iXyBETTFKFQ
 
 ## Acknowledgments
 
