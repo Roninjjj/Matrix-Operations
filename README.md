@@ -176,7 +176,7 @@ MatrixOperations/
 | Ahmed Mahmoud Saeed | 2500103 | [Mido226](https://github.com/Mido226)
 | Hager Mmdouh Sayed | 2501173 | [hcger8990-a11y](https://github.com/hcger8990-a11y)
 | Mahmoud Yasser El-Sadek | 2500761 | N/A 
-| Habiba Khaled Abdelrahim | 2500252 | [habiba142](https://github.com/habiba142)
+| Habiba Khaled Abdelrahim | 2500252 | [habiba142](https://github.com/hbybtkhald142-design)
 
 ## Project Demonstration
 
