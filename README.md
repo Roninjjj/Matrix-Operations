@@ -30,6 +30,13 @@ presenting a complete software solution.
 - Separate unit-test programs for individual operations
 - Copilot-assisted test data and test runners
 
+> [!NOTE] 
+> Teammates contributed their respective .cpp modules; GitHub integration and version control were managed by Abdelrhman Ahmed and Ahmed Mahmoud Saeed. More info about the task distribution can be found in the PDF.
+
+## Design Diagram
+
+<img width="1344" height="756" alt="4fad1a0d-9664-49b9-9e53-04d9a570fe0c" src="https://github.com/user-attachments/assets/52b9fea0-a627-4ca4-8ea3-dca2b4dbd0da" />
+
 ## Supported Input
 
 Matrices use this format:
